@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #000;
+            font-family: 'Segoe UI', sans-serif;
+            color: orange;
+            font-style: italic;
+        }
+        
+        h2,
+        p,
+        h4,
+        h5,
+        label,
+        a {
+            color: orange;
+            font-style: italic;
+        }
+        /* Textarea */
+        
+        .form-control {
+            background-color: #111;
+            color: orange;
+            border: 1px solid orange;
+            border-radius: 10px;
+            font-style: italic;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control::placeholder {
+            color: #555;
+            font-style: italic;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: orange;
+            background-color: #111;
+            color: orange;
+        }
+        /* Button */
+        
+        .btn-primary {
+            background-color: orange;
+            border-color: orange;
+            color: #000;
+            font-weight: bold;
+            font-style: italic;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ffb84d;
+            transform: scale(1.05);
+        }
+        /* Prediction result */
+        
+        .prediction {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 15px;
+            margin-top: 10px;
+            font-size: 1.5rem;
+            font-style: italic;
+            animation: pulse 1s infinite alternate;
+        }
+        
+        .text-success.prediction {
+            background-color: #003300;
+            color: #00ff00;
+            border: 1px solid orange;
+        }
+        
+        .text-danger.prediction {
+            background-color: #330000;
+            color: #ff4500;
+            border: 1px solid orange;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+        /* API cards */
+        
+        .card {
+            background-color: #111;
+            border: 1px solid orange;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            color: orange;
+            font-style: italic;
+        }
+        
+        a {
+            color: orange;
+            font-style: italic;
+        }
+        
+        a:hover {
+            color: #ffb84d;
+            text-decoration: underline;
+        }
+        
+        hr {
+            border-color: orange;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center fw-bold"><i>Fake News Detection System</i></h2>
+        <p class="text-center"><i>Enter a news headline or short news text below:</i></p>
+
+        <form method="POST" action="/" class="mt-4">
+            <div class="mb-3">
+                <textarea name="news" class="form-control" rows="3" placeholder="Enter news to verify..." required>{{ news_text }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100"><i>CHECK NEWS</i></button>
+        </form>
+
+        <!-- Prediction Result -->
+        <div class="mt-4 text-center">
+            {% if prediction %}
+            <h4 class="fw-bold"><i>Prediction Result:</i></h4>
+            {% if prediction == "Real News" %}
+            <span class="prediction text-success">{{ prediction }}</span> {% else %}
+            <span class="prediction text-danger">{{ prediction }}</span> {% endif %} {% endif %}
+        </div>
+
+        <!-- News API Verification -->
+        <div class="mt-4">
+            <h4 class="fw-bold"><i>News API Verification Results:</i></h4>
+            <hr> {% if api_results %} {% for item in api_results %}
+            <div class="card">
+                <h5><i>{{ item.title }}</i></h5>
+                <p><i>{{ item.description }}</i></p>
+                {% if item.link %}
+                <a href="{{ item.link }}" target="_blank"><i>Read Full Article</i></a> {% endif %}
+            </div>
+            {% endfor %} {% else %}
+            <p class="text-danger"><i>❌ No similar news found in NewsData.io</i></p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
